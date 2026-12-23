@@ -2,6 +2,17 @@ import { describe, expect, it } from 'vitest'
 import { calculateEMI } from './calculateEMI'
 
 describe('calculateEMI', () => {
+    it('handles decimal interest rates', () => {
+        const result = calculateEMI({
+            amount: 500000,
+            annualInterestRate: 8.5,
+            tenureInMonths: 60,
+        })
+
+        expect(result.monthlyEMI).toBeCloseTo(10258.27, 2)
+        expect(result.totalInterest).toBeCloseTo(115495.94, 2)
+        expect(result.totalRepayment).toBeCloseTo(615495.94, 2)
+    })
     it('calculates EMI for a standard loan', () => {
         const result = calculateEMI({
             amount: 500000,

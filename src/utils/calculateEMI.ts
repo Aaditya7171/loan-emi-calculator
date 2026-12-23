@@ -15,10 +15,13 @@ export function calculateEMI({
 
     const monthlyRate = annualInterestRate / (12 * 100)
 
-    const growthFactor = (1 + monthlyRate) ** tenureInMonths
+    // const growthFactor = (1 + monthlyRate) ** tenureInMonths
 
-    const monthlyEMI = (amount * monthlyRate * growthFactor) /
-        (growthFactor - 1)
+    const denominator = -Math.expm1(
+        -tenureInMonths * Math.log1p(monthlyRate)
+    )
+
+    const monthlyEMI = (amount * monthlyRate) / denominator
 
     const totalRepayment = monthlyEMI * tenureInMonths
 

@@ -19,3 +19,13 @@ export interface EMIResult {
 export type ValidationErrors = Partial<
     Record<keyof LoanFormData, string>
 >
+
+export type ValidationResult =
+    | {
+        success: true
+        data: LoanInputs
+    }
+    | {
+        success: false
+        errors: ValidationErrors
+    }
