@@ -16,7 +16,8 @@ export function calculateEMI({
     const monthlyRate = annualInterestRate / (12 * 100)
 
     // const growthFactor = (1 + monthlyRate) ** tenureInMonths
-
+    // Use the equivalent EMI formula to reduce precision
+    // loss for very small positive interest rates.
     const denominator = -Math.expm1(
         -tenureInMonths * Math.log1p(monthlyRate)
     )

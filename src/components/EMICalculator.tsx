@@ -155,8 +155,6 @@ export default function EMICalculator() {
                 </div>
             </section>
 
-            { }
-
             <section
                 aria-live="polite"
                 className="flex flex-col justify-center bg-slate-900 p-6 text-white sm:p-10"
