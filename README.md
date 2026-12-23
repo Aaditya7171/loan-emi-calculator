@@ -1,75 +1,74 @@
-# React + TypeScript + Vite
+# Loan EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive React component that calculates monthly loan instalments,
+total interest payable and total repayment based on the loan amount,
+annual interest rate and tenure.
 
-Currently, two official plugins are available:
+## What i built
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Real-time EMI calculation
+- Input validation with field-specific error messages
+- Responsive layout and reset functionality
+- Unit tests for calculation and validation logic
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Vitest
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Clone the repository and install dependencies.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/Aaditya7171/loan-emi-calculator.git
+cd loan-emi-calculator
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Available Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start development server |
+| `npm test` | Run unit tests |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Create production build |
+| `npm run preview` | Preview production build |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Calculation Approach
 
+The calculator uses the standard reducing-balance EMI formula.
+
+```text
+EMI = P × r / (1 - (1 + r)^(-n))
 ```
+
+Where:
+
+- P is the principal loan amount.
+- r is the monthly interest rate (annual percentage / 1200).
+- n is the loan tenure in months.
+
+Total repayment is calculated by multiplying the monthly EMI
+by the number of instalments. Total interest is the difference
+between total repayment and the principal.
+
+Zero-interest loans are handled separately by dividing the
+principal by the tenure.
+
+Using Math.log1p() and Math.expm1() to
+reduce floating-point precision loss for small interest rates.
+Monetary values are rounded only for display.
+
+## Assumptions
+
+- Loan amounts are expressed in INR.
+- Interest rates are annual and fixed.
+- Tenure is expressed in whole months.
+- Processing fees, taxes and prepayments are excluded.
